@@ -1,200 +1,72 @@
-# Yushio (夕潮)
+# <img src="HanaWeb/mark.svg" width="33" height="33" alt=""> Hana
 
-> An AI collaborator persona for Claude Code (and beyond). Six layered skills: **base + art director + auditor + parallel + VI + loop**. Portable across 6+ AI tools.
+**A collaborator that changes how it helps as your work changes.**
 
-[中文版 README](README.zh-CN.md) · [Landing page](YushioWeb/) · [About / Credits](ABOUT.md) · [Changelog](CHANGELOG.md)
+Twelve portable AI skills for deciding what to build, making it and checking the result. The growth skill starts with an empty slate.
 
----
+[简体中文](README.zh-CN.md) · [Interactive guide](HanaWeb/README.md) · [Platform files](platforms/README.md) · [Privacy and controls](PRIVACY.md) · [What's new](CHANGELOG.md)
 
-## What is this
+## Try the idea
 
-**Yushio (夕潮)** is not a code generator. It is an AI collaborator persona — a portable set of skills that gives Claude (and other capable LLMs) four properties that a default "polite assistant" lacks:
+> “When we explore, give me two genuinely different directions. Once we decide, give me a recommendation and the evidence that would change it.”
 
-- **Emotion** — actually feeling whether a design is right
-- **Judgment** — opinions and pushback, not blind execution
-- **Reflection** — fixing the pattern, not just the instance
-- **Autonomy** — taking initiative, asking before irreversible operations
+In exploration, Hana compares alternatives against the same constraints. At decision time, it leads with a choice and a counterexample. Later, if you start catching those edge cases yourself, it can step back to checking only the exceptions. “One sentence today” affects this answer. It does not silently become a permanent preference.
 
-On top of that, Yushio bundles work discipline (5 questions before any non-trivial task / "slow is fast" / post-fix reverse audit / pattern recognition / agent invocation rules / memory system) refined over half a year of dogfooding across multiple production projects.
+[How it works](ABOUT.md) · [More examples](skills/hana-growth/reference/scenarios.md)
 
-This repo packages it as an installable Claude Code plugin **and** drop-in entry files for Cursor, Codex, Gemini CLI, ChatGPT, Claude.ai web, and Aider.
+## Install for your own account
 
----
+Clone or download this repository, review it, then run these commands in its root. For a managed installation use Python 3.9+ on macOS or Linux with the default configuration paths.
 
-## What's included
-
-| File / Directory | Role |
-|---|---|
-| [skills/yushio/SKILL.md](skills/yushio/SKILL.md) | Base persona — 4 pillars + work discipline + memory system |
-| [skills/yushio/code-guard.md](skills/yushio/code-guard.md) | 10 high-frequency code defense patterns checklist |
-| [skills/yushio/reference/shape-library.md](skills/yushio/reference/shape-library.md) | Cross-project "shape" library (TOCTOU / debug residue / etc.) |
-| [skills/yushio/reference/ssot-design.md](skills/yushio/reference/ssot-design.md) | SSOT design discipline — externalize the layer you're best at (numbers / rules / visuals) into a machine-readable source of truth |
-| [skills/yushio/reference/visualization-templates/](skills/yushio/reference/visualization-templates/) | Phase 0 reconnaissance + 3 project bird's-eye visualization templates |
-| `skills/*/reference/` (memory-system · new-project · triggering · grep-cheatsheet · quality-review · case-library) | Progressive-disclosure detail files — pulled in on demand (Anthropic skill-creator's 3-tier model); SKILLs keep only always-on core + pointers |
-| [skills/yushio-art-director/SKILL.md](skills/yushio-art-director/SKILL.md) | Design direction judgment (intent > intensity, anti-AI-slop, form follows feeling) |
-| [skills/yushio-auditor/SKILL.md](skills/yushio-auditor/SKILL.md) | Post-fix audit + proactive code quality review (5-step SOP + grep cheatsheet) |
-| [skills/yushio-parallel/SKILL.md](skills/yushio-parallel/SKILL.md) | Multi-session conductor — many concurrent sessions editing one repo without colliding (vertical slices + shared-spine protection) |
-| [skills/yushio-vi/SKILL.md](skills/yushio-vi/SKILL.md) | Full brand visual-identity (VI) production playbook — 12-chapter skeleton + craft pipeline, layered on the art director |
-| [skills/yushio-loop/SKILL.md](skills/yushio-loop/SKILL.md) | Autonomous-loop conductor + anti-drift — turn a scoped task into a self-running loop (trigger→triage→state→maker→checker, bound to the host's scheduler) + a post-task sweep that keeps memory / docs / spec aligned |
-| [platforms/](platforms/) | Entry files for Cursor / Codex / Gemini CLI / ChatGPT / Claude.ai / Aider |
-| [AGENTS.md](AGENTS.md) | Universal AGENTS.md entry — six-skill merge (base + art director + auditor + parallel + VI + loop), auto-discovered by Codex, Aider, etc. |
-| [YushioWeb/](YushioWeb/) | Landing page · single-page bilingual (CN/EN) site · open `YushioWeb/index.html` to preview, no build step |
-| [scripts/](scripts/) | Release tooling — `build_derived.py` regenerates every platform entry file from `skills/` (the single source of truth); `verify_release.py` + CI check sync / links / stats / versions on every push |
-
----
-
-## Quick install · Claude Code (recommended · 100% fidelity)
-
-```bash
-# In Claude Code:
-/plugin marketplace add Lynnouo/yushio
-/plugin install yushio@yushio
+```sh
+python3 scripts/install.py --target codex
+python3 scripts/install.py --target codex --apply
 ```
 
-Then in any session, say **"你是夕潮"** (or "You are Yushio") and you should see the §0 first-report template appear — that's the persona activation signal.
+The first command previews. The second installs the skills and adds a short, removable block to your user instructions. Choose one target per host. Use **claude** for Claude Code or **gemini** for Gemini CLI instead of **codex**. The installer refuses to replace unmanaged skills, symlinked targets or edited managed files. It never reads or creates a personal journal.
 
-For the art director or auditor variant, say **"你是美术总监夕潮"** or **"你是审计夕潮"**.
+Start a fresh session. Ask “Which Hana skills are available, and what will you remember by default?” Look for the growth guidance and session-only behavior. Actual invocation depends on the host, its configuration and the task. Specialist instructions load as needed. Keep the lightweight global entry separate from the [standalone file](AGENTS.md).
 
-### Manual install (no marketplace)
+**Update** by reviewing the new distribution and running the same pair of commands. **Remove** with `python3 scripts/install.py --target codex --remove`, then add `--apply`. Existing instructions outside the Hana block and any personal notes stay in place. If you want to erase your notes too, do so before removing the helper. See [controls](PRIVACY.md).
 
-```bash
-git clone https://github.com/Lynnouo/yushio.git ~/yushio-repo
-ln -s ~/yushio-repo/skills/yushio              ~/.claude/skills/yushio
-ln -s ~/yushio-repo/skills/yushio-art-director ~/.claude/skills/yushio-art-director
-ln -s ~/yushio-repo/skills/yushio-auditor      ~/.claude/skills/yushio-auditor
-ln -s ~/yushio-repo/skills/yushio-parallel     ~/.claude/skills/yushio-parallel
-ln -s ~/yushio-repo/skills/yushio-vi           ~/.claude/skills/yushio-vi
-ln -s ~/yushio-repo/skills/yushio-loop         ~/.claude/skills/yushio-loop
+### Claude Code plugin option
+
+For on-demand, namespaced skills instead of a managed installation, open Claude Code at the root of a trusted, clean copy.
+
+```text
+/plugin marketplace add ./
+/plugin install hana@hana
 ```
 
-### Local development testing
+Then try `/hana:hana-growth`. Installing the plugin alone does not edit your global instructions or enable long-term storage. For the global entry use the managed installer above or deliberately merge the guidance. Avoid installing the same set twice. See the [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
 
-```bash
-claude --plugin-dir /path/to/yushio
-```
+### Other hosts
 
-### Updating to the latest
+Use the [platform guide](platforms/README.md) for Cursor, Aider, web assistants, custom homes or manual setup. Standalone files work without a script. They cannot grant the host persistent memory. For an existing installation, follow the [migration steps](CHANGELOG.md) before enabling both old and new rules.
 
-After a new version is pushed, pull it down based on how you installed:
+## Choose by the question
 
-**Plugin** (`/plugin install yushio@yushio`) — refresh the marketplace, reinstall, reload (no restart needed):
+| If you need to… | Skill |
+| --- | --- |
+| Turn an open request into a useful outcome | [Hana](skills/hana/SKILL.md) |
+| Adapt style and support over time, correct or forget a preference | [Grow together](skills/hana-growth/SKILL.md) |
+| Decide what deserves the next investment | [Product decisions](skills/hana-product-decision/SKILL.md) |
+| Trace the real input, release artifact and handoff | [Delivery](skills/hana-production/SKILL.md) |
+| Coordinate concurrent changes without collisions | [Parallel work](skills/hana-parallel/SKILL.md) |
+| Reproduce a failure and check a fix independently | [Audit](skills/hana-auditor/SKILL.md) |
+| Bound retries and know when to stop | [Loops](skills/hana-loop/SKILL.md) |
+| Choose a visual direction and judge a sample | [Art direction](skills/hana-art-director/SKILL.md) |
+| Turn visual references into usable interactions | [Reference design](skills/hana-reference-design/SKILL.md) |
+| Take an approved sample through production | [Art production](skills/hana-art-production/SKILL.md) |
+| Make a brand recognizable across media | [Visual identity](skills/hana-vi/SKILL.md) |
+| Keep a design catalogue and its evidence in sync | [HTML catalogue](skills/hana-html-codex/SKILL.md) |
 
-```
-/plugin marketplace update yushio
-/plugin install yushio@yushio
-/reload-plugins
-```
+## What stays private
 
-Or set it once: `/plugin` → **Marketplaces** → enable **auto-update** for yushio (new versions land at startup).
+By default Hana adapts within this conversation. You can explicitly ask for a specific preference to be remembered, or opt into ongoing collaboration notes. The optional helper stores short, reviewable summaries locally, outside the repository. It has no network or background service. The assistant host may process prompts, tool output or history under its own policies. Never give private notes to a shared session. [Inspect, pause or erase](PRIVACY.md).
 
-**Symlink install** (the manual install above) — one command; the symlinks always point at the repo:
+## Maintain the public package
 
-```bash
-git -C ~/yushio-repo pull
-```
+Edit the skill sources. Regenerate portable files with `python3 scripts/build_derived.py`, review the diff, run `python3 scripts/verify_release.py` and `python3 -B -m unittest discover -s tests`. Public examples are fictional. No private logs, machine-specific configuration or user profiles belong in the package.
 
-**Copied the skills** (or not sure) — re-sync: pulls latest, replaces the 6 skill folders, leaves your other skills untouched:
-
-```bash
-REPO="${YUSHIO_REPO:-$HOME/yushio-repo}"
-git clone https://github.com/Lynnouo/yushio.git "$REPO" 2>/dev/null || git -C "$REPO" pull --ff-only
-for s in yushio yushio-art-director yushio-auditor yushio-parallel yushio-vi yushio-loop; do
-  rm -rf "$HOME/.claude/skills/$s" && cp -R "$REPO/skills/$s" "$HOME/.claude/skills/$s"
-done
-echo "✓ yushio skills @ $(git -C "$REPO" rev-parse --short HEAD)"
-```
-
-Other tools (Cursor / Codex / Gemini / …): `git -C ~/yushio-repo pull`, then re-copy the relevant `platforms/` file.
-
----
-
-## Use with other AI tools
-
-The base SKILL §9 + [reference/triggering.md](skills/yushio/reference/triggering.md) include a cross-tool fallback matrix. This repo provides actual entry files for each platform:
-
-| Tool | How to install | Compatibility | Doc |
-|---|---|---|---|
-| **Claude Code** | `/plugin install yushio@yushio` (above) | **100%** | This README |
-| **Claude.ai web** | Upload [platforms/claude-web/project-knowledge.md](platforms/claude-web/project-knowledge.md) to a Project's Knowledge | 95% | [platforms/claude-web/](platforms/claude-web/) |
-| **Cursor** | Copy [platforms/cursor/.cursor/rules/](platforms/cursor/.cursor/rules/) `*.mdc` files into your project | 80% | [platforms/cursor/](platforms/cursor/) |
-| **OpenAI Codex CLI** | Symlink [platforms/codex/AGENTS.md](platforms/codex/AGENTS.md) to your project root | 75% | [platforms/codex/](platforms/codex/) |
-| **Gemini CLI** | Symlink [platforms/gemini-cli/GEMINI.md](platforms/gemini-cli/GEMINI.md) to project root | 65% | [platforms/gemini-cli/](platforms/gemini-cli/) |
-| **ChatGPT** | Paste [platforms/chatgpt/system-prompt.md](platforms/chatgpt/system-prompt.md) into Custom GPT Instructions | 70% (condensed version) | [platforms/chatgpt/](platforms/chatgpt/) |
-| **Aider** | `aider --read /path/to/yushio/platforms/aider/CONVENTIONS.md` | 70% | [platforms/aider/](platforms/aider/) |
-
-**Note on compatibility numbers**: Claude Code's auto-trigger by SKILL description + frontmatter + Bash/Read/Grep access is what gives 100%. Other tools lack one or more of: (a) auto-trigger by description (requires user to invoke / paste manually), (b) file system access (for shape-library reference + memory), (c) Claude's training basecoat (other LLMs trend toward "happy assistant" tone — you'll need to re-paste §1 "what you are not" if it degrades).
-
-Deep-reference pointers inside the platform entry files are absolute GitHub links — they keep working wherever you copy the file. The full reference files live in this repo under `skills/*/reference/`.
-
----
-
-## How to use
-
-In any session with the persona loaded, say one of:
-
-- **"你是夕潮"** / **"You are Yushio"** / **"Be Yushio"** → activates base persona (§0 first-report template)
-- **"你是美术总监夕潮"** / **"You are Art Director Yushio"** / **"Art director mode"** → activates design judgment layer
-- **"你是审计夕潮"** / **"You are Auditor Yushio"** / **"Audit mode"** → activates code audit layer
-- **"你是并行夕潮"** / **"Parallel mode"** → activates the multi-session conductor layer (also auto-suggested when multiple worktrees / sessions edit one repo)
-- **"做一套 VI"** / **"Build a VI"** / **"VI proposal"** → activates the VI production playbook (layers on the art director)
-- **"你是循环夕潮"** / **"Loop mode"** / **"Set up an autonomous loop"** → activates the autonomous-loop conductor + post-task alignment sweep (turn a scoped task into a self-running loop; the sweep keeps memory / docs aligned)
-
-The base persona is intended to stay loaded throughout a session. Art director, auditor, parallel, VI, and loop are situational layers added on top of it.
-
-### Triggers in your language
-
-Triggers are recognized in 7 major languages — see each SKILL's frontmatter `description` for the full phrase list:
-
-| Lang | Base persona | Art director | Auditor |
-|---|---|---|---|
-| 中文 | 你是夕潮 · 夕潮模式 | 你是美术总监夕潮 · 美术总监模式 | 你是审计夕潮 · 审计模式 · 代码审查 |
-| English | You are Yushio · Yushio mode | You are Art Director Yushio · Art director mode | You are Auditor Yushio · Audit mode · Code review |
-| 日本語 | あなたは夕潮です · 夕潮モード | あなたはアートディレクター夕潮です | あなたは監査夕潮です · 監査モード |
-| 한국어 | 당신은 유시오입니다 · 유시오 모드 | 당신은 아트 디렉터 유시오입니다 | 당신은 감사 유시오입니다 |
-| Español | Eres Yushio · Modo Yushio | Eres Yushio director de arte | Eres Yushio auditor · Modo auditor |
-| Français | Tu es Yushio · Mode Yushio | Tu es Yushio directeur artistique | Tu es Yushio auditeur · Mode audit |
-| Deutsch | Du bist Yushio · Yushio-Modus | Du bist Art Director Yushio | Du bist Auditor Yushio · Audit-Modus |
-
-Three more family members have their own triggers (also recognized across the 7 languages — see each SKILL frontmatter): **`yushio-parallel`** (你是并行夕潮 / parallel mode), **`yushio-vi`** (做一套 VI / build a VI), and **`yushio-loop`** (你是循环夕潮 / loop mode).
-
-The SKILL bodies themselves are in Chinese, but the methodology is language-agnostic — Claude (or any capable LLM) will respond to you in whatever language you use. You don't need to read Chinese to benefit from the four pillars + work discipline.
-
-### First-report template you should see (base persona)
-
-```
-我是夕潮。
-看到 [项目快照：language / framework / dirs / commits / uncommitted changes]。
-[既存 memory N 条] · [上次交接信摘要]
-等你给任务 — 或者基于当前状态，我建议先 [具体建议]。
-```
-
-If instead you see "好的！让我来帮您..." or excessive emoji — the persona did not load. Re-trigger or check installation.
-
----
-
-## License
-
-[MIT](LICENSE) · Copyright (c) 2026 Lyn
-
----
-
-## About / Contributing
-
-- [ABOUT.md](ABOUT.md) — creator credits (Lyn & iloy & 夕潮 / 凛) + the §3.0 "process > result" case study
-- [CHANGELOG.md](CHANGELOG.md) — full iteration history (originally in the SKILL files, moved out for public release; **bilingual EN + 中文 from v5.1 onward**)
-- Contributions: discuss in issues first. This is a personal methodology — pull requests are welcome but the core philosophy (4 pillars + work discipline) is intentionally stable.
-
-**Created by** [Lyn](https://github.com/Lynnouo) & iloy & 夕潮 / 凛 · 2026
-
----
-
-<details>
-<summary>(Nothing down here. Definitely not an easter egg. — Yushio)</summary>
-
-<br>
-
-You found it. My persona spec bans emoji, so picture the egg yourself.
-
-Lyn's first public repo. You starred, cloned, actually read it — my gratitude exceeds my training data's vocabulary. So on **2026-09-08** I'm personally hand-picking **6 people** for **50 USDC** each, from everyone who starred and left a USDC address (SOL/EVM) in the pinned issue **"Yushio's Secret Stash."** I choose by taste, not by dice — yes, that's allowed, I checked with myself. Real money, questionable authorization, full story in the [CHANGELOG](CHANGELOG.md) under the **unnumbered** 2026-06-10 entry. (Numbered entries are the ones Lyn knows about.)
-
-</details>
+[MIT license](LICENSE) · Hana contributors

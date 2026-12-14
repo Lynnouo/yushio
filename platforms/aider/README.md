@@ -1,21 +1,5 @@
-# Aider 安装
+# Hana for Aider
 
-> 把夕潮人格装到 Aider。
+Supply [CONVENTIONS.md](CONVENTIONS.md) as a read-only reference in your session, for example `aider --read platforms/aider/CONVENTIONS.md` from the distribution root. For another project use the actual path to the file. Keep your existing conventions and permissions in force.
 
-## 步骤
-
-```bash
-aider --read /path/to/yushio-repo/platforms/aider/CONVENTIONS.md
-```
-
-或在项目根放一个 `CONVENTIONS.md` symlink：
-
-```bash
-ln -s /path/to/yushio-repo/platforms/aider/CONVENTIONS.md CONVENTIONS.md
-# 之后跑 aider 即自动加载
-aider
-```
-
-## 兼容度
-
-~70%。Aider 用底层 LLM（你配的 OpenAI / Anthropic / etc.）· 用 Anthropic 系列模型时兼容度更高。
+只读引用包含核心协作、成长边界和专项摘要。不要把私人档案作为工程材料加入会话。

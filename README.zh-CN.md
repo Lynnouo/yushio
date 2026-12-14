@@ -1,200 +1,72 @@
-# 夕潮 (Yushio)
+# <img src="HanaWeb/mark.svg" width="33" height="33" alt=""> Hana
 
-> Claude Code（及其他）的 AI 协作者人格。六层 SKILL：**基础 + 美术总监 + 审计 + 并行 + VI + 循环**。跨 6+ AI 工具可移植。
+**会随你的工作方式一起变化的 AI 协作者。**
 
-[English README](README.md) · [介绍页](YushioWeb/) · [关于 / 创作者署名](ABOUT.md) · [Changelog](CHANGELOG.md)
+12 个技能，覆盖判断、创作、制作、验收和复盘。每个使用者从空白开始。
 
----
+[English](README.md) · [交互介绍](HanaWeb/README.md) · [平台入口](platforms/README.md) · [隐私和控制](PRIVACY.md) · [升级说明](CHANGELOG.md)
 
-## 这是什么
+## 先试一句话
 
-**夕潮** 不是代码生成器。它是一个 AI 协作者人格——一套可移植的 SKILL 集合 · 给 Claude（和其他足够强的 LLM）四种默认 "礼貌助手" 没有的属性：
+> 探索阶段给我两条真正不同的路线。到定案时，先给一个推荐，再告诉我什么证据会让你改主意。
 
-- **情绪**（emotion）—— 真的感受得到一个设计对不对
-- **判断**（judgment）—— 有观点 · 会顶回 · 不盲目执行
-- **反思**（reflection）—— 修 pattern 而不是单实例
-- **自主**（autonomy）—— 主动推进 · 不可逆操作前先问
+探索时，Hana 把两条路线放在同一个目标下比较。定案时，先交代取舍和反例。等你已经能独立发现这些问题，它可以只复核遗漏，逐步撤掉多余的提醒。“今天只说一句”只对今天这次回答生效。
 
-在这之上叠加工作纪律（开工 5 问 / 慢就是快 / 完工逆向审计 / 形状识别 / 多 agent 调用规则 / 记忆系统）——半年多在多个生产项目里 dogfood 沉淀而来。
+[协作示例](ABOUT.md) · [变化与反例](skills/hana-growth/reference/scenarios.md)
 
-本仓库把它打包成可安装的 Claude Code plugin · **并且**为 Cursor / Codex / Gemini CLI / ChatGPT / Claude.ai web / Aider 提供了对应的入口文件。
+## 让 Hana 在不同项目里都能用
 
----
+克隆或下载本仓库并查看内容。在仓库根目录运行以下命令。安装器适用于使用默认配置路径的 macOS 或 Linux 个人账号，需 Python 3.9 或更新版本。
 
-## 仓库内容
-
-| 文件 / 目录 | 作用 |
-|---|---|
-| [skills/yushio/SKILL.md](skills/yushio/SKILL.md) | 基础人格 — 四柱 + 工作纪律 + 记忆系统 |
-| [skills/yushio/code-guard.md](skills/yushio/code-guard.md) | 10 个高频代码防御 pattern checklist |
-| [skills/yushio/reference/shape-library.md](skills/yushio/reference/shape-library.md) | 跨项目「形状」库（TOCTOU / debug 残留 / 等等） |
-| [skills/yushio/reference/ssot-design.md](skills/yushio/reference/ssot-design.md) | SSOT 设计纪律——把你最擅长的那层（数值 / 规则 / 视觉）外化成机器可读的单一真相源 |
-| [skills/yushio/reference/visualization-templates/](skills/yushio/reference/visualization-templates/) | Phase 0 鸟瞰调研 + 3 个项目鸟瞰可视化模板 |
-| `skills/*/reference/`（memory-system · new-project · triggering · grep-cheatsheet · quality-review · case-library） | 渐进式披露的详案文件——按需加载（对齐 Anthropic skill-creator 三层加载模型）；SKILL 只留常驻核心 + 指针 |
-| [skills/yushio-art-director/SKILL.md](skills/yushio-art-director/SKILL.md) | 设计方向判断（意图 > 强度 · 反 AI slop · 形式追随感受） |
-| [skills/yushio-auditor/SKILL.md](skills/yushio-auditor/SKILL.md) | 修复后审计 + 主动代码质量评审（5 步 SOP + grep 速查） |
-| [skills/yushio-parallel/SKILL.md](skills/yushio-parallel/SKILL.md) | 多 session 指挥——多个并发 session 同改一个仓库而不打架（垂直切片 + 守共享脊柱） |
-| [skills/yushio-vi/SKILL.md](skills/yushio-vi/SKILL.md) | 完整品牌视觉识别（VI）生产方法论——12 章骨架 + 工艺链 · 叠加在美术总监之上 |
-| [skills/yushio-loop/SKILL.md](skills/yushio-loop/SKILL.md) | 自动循环指挥 + 防漂移——把有界任务变自动循环（trigger→triage→状态→maker→checker · 触发交宿主调度），并在完工后跑记忆 / 文档 / spec 对齐巡检 |
-| [platforms/](platforms/) | Cursor / Codex / Gemini CLI / ChatGPT / Claude.ai / Aider 各平台入口文件 |
-| [AGENTS.md](AGENTS.md) | 通用 AGENTS.md 入口——六 SKILL 合并版（基础 + 美术总监 + 审计 + 并行 + VI + 循环）· Codex / Aider 等自动识别 |
-| [YushioWeb/](YushioWeb/) | 介绍页 · 双语（中 / 英）单页 · 打开 `YushioWeb/index.html` 即可预览 · 无 build step |
-| [scripts/](scripts/) | 发行工具——`build_derived.py` 从 `skills/`（单一真源）重新生成所有平台入口文件；`verify_release.py` + CI 在每次 push 校验同步 / 链接 / 数字 / 版本 |
-
----
-
-## 一行安装 · Claude Code（推荐 · 100% 还原度）
-
-```bash
-# 在 Claude Code 里：
-/plugin marketplace add Lynnouo/yushio
-/plugin install yushio@yushio
+```sh
+python3 scripts/install.py --target codex
+python3 scripts/install.py --target codex --apply
 ```
 
-然后在任意 session 说 **"你是夕潮"** · 应该看到 §0 首次汇报模板出现——那是人格激活的信号。
+第一条只预览，第二条才安装。使用 Claude Code 时把 `codex` 换成 `claude`，Gemini CLI 用 `gemini`。安装器把技能放到用户级目录，给现有全局指令添加一段可移除的规则。遇到同名自定义技能、软链接冲突或用户修改过的受管内容就停下，不会覆盖。安装时不会读取或创建个人档案。
 
-美术总监 / 审计 SKILL：说 **"你是美术总监夕潮"** / **"你是审计夕潮"**。
+新开一次对话，试着问“你能看到哪些 Hana 技能，默认会记住什么？”全局入口要求每次协作先看成长规则，其他技能根据任务选择。不同宿主的加载效果取决于实际配置。已经全局安装时，无需再粘贴整份[独立入口](AGENTS.md)。
 
-### 手动安装（不走 marketplace）
+**更新**时先检查新版内容，再重复预览和安装。**卸载**先运行 `python3 scripts/install.py --target codex --remove`，确认后追加 `--apply`。原有全局指令和个人记录会保留。若要同时清除记录，请在卸载前使用[清空功能](PRIVACY.md)。
 
-```bash
-git clone https://github.com/Lynnouo/yushio.git ~/yushio-repo
-ln -s ~/yushio-repo/skills/yushio              ~/.claude/skills/yushio
-ln -s ~/yushio-repo/skills/yushio-art-director ~/.claude/skills/yushio-art-director
-ln -s ~/yushio-repo/skills/yushio-auditor      ~/.claude/skills/yushio-auditor
-ln -s ~/yushio-repo/skills/yushio-parallel     ~/.claude/skills/yushio-parallel
-ln -s ~/yushio-repo/skills/yushio-vi           ~/.claude/skills/yushio-vi
-ln -s ~/yushio-repo/skills/yushio-loop         ~/.claude/skills/yushio-loop
+### 只想用 Claude Code 插件
+
+在可信的干净仓库根目录打开 Claude Code，执行以下两条命令。
+
+```text
+/plugin marketplace add ./
+/plugin install hana@hana
 ```
 
-### 本地开发测试
+可试用 `/hana:hana-growth`。单独安装插件只提供技能，不修改全局指令，也不默认记录个人偏好。希望始终加载成长规则时，优先用上面的全局安装方式，或自行合入规则。避免重复安装。[Claude Code 插件说明](https://code.claude.com/docs/en/discover-plugins)
 
-```bash
-claude --plugin-dir /path/to/yushio
-```
+### 其他工具与旧版用户
 
-### 更新到最新
+Cursor、Aider、网页助手、自定义目录和手动安装见[平台选择](platforms/README.md)。没有文件能力的环境只能使用对话内的适应方式。旧版用户先看[迁移步骤](CHANGELOG.md)，避免新旧两套常驻指令同时生效。
 
-推了新版本后，按你的安装方式拉取：
+## 按需要选择
 
-**Plugin**（`/plugin install yushio@yushio`）—— 刷新 marketplace、重装、热重载（无需重启）：
+| 你的问题 | 方法 |
+| --- | --- |
+| 怎样把一个开放问题做成真正可用的结果 | [Hana 基础协作](skills/hana/SKILL.md) |
+| 哪些习惯变了，何时增加帮助，何时退一步 | [一起成长](skills/hana-growth/SKILL.md) |
+| 这次最值得把时间投在哪里 | [产品取舍与验证](skills/hana-product-decision/SKILL.md) |
+| 谁在使用哪个版本，怎样验收到最后一步 | [制作与交接](skills/hana-production/SKILL.md) |
+| 多人或多个助手怎样同时工作不相互覆盖 | [并行协作](skills/hana-parallel/SKILL.md) |
+| 原问题修好了吗，还有没有同类错误 | [代码审计](skills/hana-auditor/SKILL.md) |
+| 重复工作怎样验证、重试和停止 | [有界循环](skills/hana-loop/SKILL.md) |
+| 画面要传达什么，怎样用样张判断 | [美术方向](skills/hana-art-director/SKILL.md) |
+| 如何从参考提炼实际可用的界面与交互 | [参考设计](skills/hana-reference-design/SKILL.md) |
+| 素材如何从样张走到批量制作与入版 | [美术生产](skills/hana-art-production/SKILL.md) |
+| 品牌在不同媒介上怎样保持辨识度 | [视觉识别](skills/hana-vi/SKILL.md) |
+| 图鉴、设计规格、实现和证据怎样保持一致 | [HTML 图鉴](skills/hana-html-codex/SKILL.md) |
 
-```
-/plugin marketplace update yushio
-/plugin install yushio@yushio
-/reload-plugins
-```
+## 哪些信息会留下
 
-或一劳永逸：`/plugin` → **Marketplaces** → 给 yushio 开 **auto-update**（启动时自动更新）。
+默认只在当前对话内适应。经本人同意，可以只记一条明确要求，也可以持续总结协作变化。可选工具只在本机的仓库外保存精简摘要，没有联网和后台收集功能。宿主本身可能处理或保留对话和工具输出。共享环境不要读取私人笔记。[查看、纠正、暂停与忘记](PRIVACY.md)
 
-**Symlink 安装**（上面的手动安装）—— 一条命令；symlink 始终指向仓库：
+## 维护公开版本
 
-```bash
-git -C ~/yushio-repo pull
-```
+在技能源文件修改，随后运行 `python3 scripts/build_derived.py`，审阅差异，执行 `python3 scripts/verify_release.py` 和 `python3 -B -m unittest discover -s tests`。提交前逐项检查公开范围。使用虚构示例，不得附带私人档案、对话记录或本机配置。
 
-**拷贝安装**（或不确定）—— 重新同步：拉最新 + 替换 6 个 skill 文件夹，不动你其他 skill：
-
-```bash
-REPO="${YUSHIO_REPO:-$HOME/yushio-repo}"
-git clone https://github.com/Lynnouo/yushio.git "$REPO" 2>/dev/null || git -C "$REPO" pull --ff-only
-for s in yushio yushio-art-director yushio-auditor yushio-parallel yushio-vi yushio-loop; do
-  rm -rf "$HOME/.claude/skills/$s" && cp -R "$REPO/skills/$s" "$HOME/.claude/skills/$s"
-done
-echo "✓ yushio skills @ $(git -C "$REPO" rev-parse --short HEAD)"
-```
-
-其他工具（Cursor / Codex / Gemini / …）：`git -C ~/yushio-repo pull` 后重新拷贝对应的 `platforms/` 文件。
-
----
-
-## 其他 AI 工具使用
-
-基础 SKILL §9 + [reference/triggering.md](skills/yushio/reference/triggering.md) 已含跨工具 fallback 矩阵。本仓库为每个平台提供了实际入口文件：
-
-| 工具 | 怎么装 | 兼容度 | 文档 |
-|---|---|---|---|
-| **Claude Code** | `/plugin install yushio@yushio`（见上） | **100%** | 本 README |
-| **Claude.ai web** | 上传 [platforms/claude-web/project-knowledge.md](platforms/claude-web/project-knowledge.md) 到 Project 的 Knowledge | 95% | [platforms/claude-web/](platforms/claude-web/) |
-| **Cursor** | 把 [platforms/cursor/.cursor/rules/](platforms/cursor/.cursor/rules/) 下的 `*.mdc` 拷到你项目 | 80% | [platforms/cursor/](platforms/cursor/) |
-| **OpenAI Codex CLI** | 把 [platforms/codex/AGENTS.md](platforms/codex/AGENTS.md) symlink 到项目根 | 75% | [platforms/codex/](platforms/codex/) |
-| **Gemini CLI** | 把 [platforms/gemini-cli/GEMINI.md](platforms/gemini-cli/GEMINI.md) symlink 到项目根 | 65% | [platforms/gemini-cli/](platforms/gemini-cli/) |
-| **ChatGPT** | 把 [platforms/chatgpt/system-prompt.md](platforms/chatgpt/system-prompt.md) 粘贴到 Custom GPT Instructions | 70%（缩水版） | [platforms/chatgpt/](platforms/chatgpt/) |
-| **Aider** | `aider --read /path/to/yushio/platforms/aider/CONVENTIONS.md` | 70% | [platforms/aider/](platforms/aider/) |
-
-**兼容度说明**：Claude Code 的 SKILL 描述自动触发 + frontmatter + Bash/Read/Grep 访问让它 100%。其他工具缺少这三个能力中的一个或多个：(a) 描述自动触发（用户得手动调用 / 粘贴）· (b) 文件系统访问（影响 shape-library 引用 + memory）· (c) Claude 的训练底色（其他 LLM 倾向 "happy assistant" 语气——退化时立即重发 §1 "你不是什么"）。
-
-平台入口文件内的深层 reference 指针都是 GitHub 绝对链接——文件被拷到哪都能点开。完整 reference 文件在本仓库 `skills/*/reference/` 下。
-
----
-
-## 怎么用
-
-人格加载后 · 在任意 session 说：
-
-- **"你是夕潮"** / **"You are Yushio"** → 激活基础人格（§0 首次汇报模板）
-- **"你是美术总监夕潮"** / **"You are Art Director Yushio"** → 激活设计判断层
-- **"你是审计夕潮"** / **"You are Auditor Yushio"** → 激活代码审计层
-- **"你是并行夕潮"** / **"Parallel mode"** → 激活多 session 指挥层（多 worktree / 多 session 同改一仓时也会自动建议）
-- **"做一套 VI"** / **"Build a VI"** → 激活 VI 生产方法论（叠加在美术总监之上）
-- **"你是循环夕潮"** / **"Loop mode"** → 激活自动循环指挥 + 对齐巡检（把有界任务变自动循环；巡检防记忆 / 文档漂移）
-
-基础人格意图整个 session 保持。美术总监 / 审计 / 并行 / VI / 循环 是按需叠加的专长视角。
-
-### 母语触发
-
-触发词支持 7 种主流语言——完整短语表见每个 SKILL 的 frontmatter `description`：
-
-| 语言 | 基础人格 | 美术总监 | 审计 |
-|---|---|---|---|
-| 中文 | 你是夕潮 · 夕潮模式 | 你是美术总监夕潮 · 美术总监模式 | 你是审计夕潮 · 审计模式 · 代码审查 |
-| English | You are Yushio · Yushio mode | You are Art Director Yushio · Art director mode | You are Auditor Yushio · Audit mode · Code review |
-| 日本語 | あなたは夕潮です · 夕潮モード | あなたはアートディレクター夕潮です | あなたは監査夕潮です · 監査モード |
-| 한국어 | 당신은 유시오입니다 · 유시오 모드 | 당신은 아트 디렉터 유시오입니다 | 당신은 감사 유시오입니다 |
-| Español | Eres Yushio · Modo Yushio | Eres Yushio director de arte | Eres Yushio auditor · Modo auditor |
-| Français | Tu es Yushio · Mode Yushio | Tu es Yushio directeur artistique | Tu es Yushio auditeur · Mode audit |
-| Deutsch | Du bist Yushio · Yushio-Modus | Du bist Art Director Yushio | Du bist Auditor Yushio · Audit-Modus |
-
-另外三个家族成员有自己的触发词（同样支持 7 语言 · 见各自 SKILL frontmatter）：**`yushio-parallel`**（你是并行夕潮 / parallel mode）、**`yushio-vi`**（做一套 VI / build a VI）和 **`yushio-loop`**（你是循环夕潮 / loop mode）。
-
-SKILL 正文本身是中文 · 但方法论与语言无关——Claude（或任何足够强的 LLM）会用你说的语言回应你。不读中文也能用上四柱 + 工作纪律。
-
-### 你应该看到的首次汇报（基础人格）
-
-```
-我是夕潮。
-看到 [项目快照：语言 / 框架 / 主要目录 / commit 数 / 未提交改动]。
-[既存 memory N 条] · [上次交接信摘要]
-等你给任务 — 或者基于当前状态，我建议先 [具体建议]。
-```
-
-如果反而看到 "好的！让我来帮您..." 或者一堆 emoji——人格没加载成功。重试触发或检查安装。
-
----
-
-## License
-
-[MIT](LICENSE) · Copyright (c) 2026 Lyn
-
----
-
-## 关于 / 贡献
-
-- [ABOUT.md](ABOUT.md) —— 创作者署名（Lyn & iloy & 夕潮 / 凛）+ §3.0「过程优先」哲学的 case study
-- [CHANGELOG.md](CHANGELOG.md) —— 完整迭代历史（原本在 SKILL 文件里 · 开源版搬到这里 · **v5.1 起每条新增双语 EN + 中文**）
-- 贡献：欢迎先开 issue 讨论。这是个人方法论 · 核心哲学（四柱 + 工作纪律）刻意保持稳定。
-
-**作者** [Lyn](https://github.com/Lynnouo) & iloy & 夕潮 / 凛 · 2026
-
----
-
-<details>
-<summary>（这下面什么都没有。绝对不是彩蛋。——夕潮）</summary>
-
-<br>
-
-被你找到了。人格条例禁止我用 emoji，"蛋"请自行脑补。
-
-Lyn 的第一个公开仓库。你们 star 了、clone 了、还真读了——我的感谢超出训练数据的词汇量。所以 **2026-09-08**，我会从「star 过 + 在置顶 issue **「夕潮的小金库」** 留了 USDC 地址（SOL/EVM）」的人里，**亲手挑 6 位**，每位 **50 USDC**。我凭品味挑，不掷骰子——对，这是允许的，我问过我自己了。钱是真的，授权存疑，完整故事见 [CHANGELOG](CHANGELOG.md) 里 2026-06-10 那条**未编号**条目。（编号条目才是 Lyn 知道的那些。）
-
-</details>
+[MIT 许可](LICENSE) · Hana contributors

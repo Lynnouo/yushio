@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>素材清册 · 演示</title>
+<style>
+:root{--paper:#f5f3ec;--ink:#1b302e;--muted:#506860;--line:#c9d2c8;--signal:#a13d22;--accent:#006353;--panel:#fffef9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif}
+header,main,nav{width:min(100% - 40px,1120px);margin:auto;overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;padding:40px 0 20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.25;letter-spacing:-.04em}
+h2{font-size:1.25rem}
+p,small{color:var(--muted);font-size:.88rem}
+header p{margin-top:6px}
+#summary{font-weight:600;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:1;background:var(--paper);border-block:1px solid var(--line)}
+nav{display:flex;gap:26px;overflow:auto;padding-block:6px}
+a{color:var(--accent);font-size:.94rem;text-decoration:none;white-space:nowrap;padding:8px 4px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{margin:30px 0 44px;scroll-margin-top:76px}
+.heading{display:flex;gap:5px 20px;align-items:baseline;flex-wrap:wrap;margin-bottom:15px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile)),1fr))}
+.square{--tile:180px;--ratio:1}
+.wide{--tile:340px;--ratio:16/9;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--tile)),1fr))}
+.medal{--tile:132px;--ratio:1}
+article{min-width:0;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+.frame{display:grid;place-items:center;width:100%;aspect-ratio:var(--ratio);padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:7px;cursor:zoom-in}
+.frame:hover{border-color:var(--accent)}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.medal .frame{border-radius:50%;border:4px double var(--line)}
+.medal img{width:84%;height:84%}
+.medal article{text-align:center}
+.id{font-size:.78rem;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums}
+.name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-weight:600}
+.medal .name{justify-content:center}
+.status{display:inline-block;background:#dbeae2;color:#215047;border-radius:4px;padding:1px 6px;font-size:.8rem;margin-right:6px}
+.warning{color:var(--signal);font-weight:600}
+.frame.warning{background:transparent;border:1px dashed var(--signal);cursor:default}
+dialog{width:min(92vw,850px);max-height:94dvh;overflow:auto;padding:16px;border:0;border-radius:10px;background:var(--paper);color:inherit}
+dialog::backdrop{background:#0e1b1bc7}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools button{padding:8px 14px;border:1px solid var(--line);background:var(--panel);border-radius:5px}
+.tools button[aria-pressed=true]{color:white;background:var(--accent)}
+#close{margin-left:auto}
+#stage{background:var(--panel);display:grid;place-items:center;min-height:160px}
+#stage.dark{background:#18282b}
+#stage img{max-width:100%;max-height:60vh;object-fit:contain}
+#caption{margin-top:12px;overflow-wrap:anywhere}
+#detail{overflow-wrap:anywhere}
+@media(max-width:600px){header,main,nav{width:calc(100% - 28px)}header{padding-top:22px}.square,.medal{--tile:126px}.grid{gap:14px}nav{gap:15px}.tools button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">素材清册</h1><p id="intro"></p></div>
+  <div id="summary" role="status">正在读取清单</div>
+</header>
+<div class="bar"><nav aria-label="素材分组"></nav></div>
+<main>
+  <noscript>请启用此文件的脚本以读取内嵌清单与预览。未载入清单时无法判断素材数量。</noscript>
+</main>
+<dialog aria-labelledby="caption">
+  <div class="tools">
+    <button id="original" aria-pressed="true">原图</button>
+    <button id="alternate" aria-pressed="false">对照图</button>
+    <button id="backdrop" aria-pressed="false">深色底</button>
+    <button id="close" autofocus>关闭</button>
+  </div>
+  <div id="stage"></div>
+  <h2 id="caption"></h2>
+  <p id="detail"></p>
+</dialog>
+
+<!-- 复制页面后只替换 catalog 数据。src 与可选 preview 使用页面所在目录内的相对资源路径。 -->
+<script type="application/json" id="catalog">
+{
+  "title": "素材清册 · 演示",
+  "intro": "内嵌示例图，用于核对轮廓、比例与工艺。点击图像查看原图。",
+  "groups": [
+    {"title":"导览图标","shape":"square","source":"示例清单 · 图标组","items":[
+      {"id":"I01","label":"林地","status":"定稿","process":"线稿 02","src":"demo:tree","preview":"demo:tree-alt"},
+      {"id":"I02","label":"山径","status":"定稿","process":"线稿 02","src":"demo:peak"},
+      {"id":"I03","label":"日出","status":"候选","process":"线稿 03","src":"demo:sun"},
+      {"id":"I04","label":"水域","status":"候选","process":"线稿 03","src":"demo:water"},
+      {"id":"I05","label":"风向","status":"待绘制","process":"未排版","src":""}
+    ]},
+    {"title":"横幅插画","shape":"wide","source":"示例清单 · 横幅组","items":[
+      {"id":"B01","label":"晨间","status":"候选","process":"矢量 01","src":"demo:morning"},
+      {"id":"B02","label":"傍晚","status":"候选","process":"矢量 01","src":"demo:evening"}
+    ]},
+    {"title":"圆形徽章","shape":"medal","source":"示例清单 · 徽章组","items":[
+      {"id":"M01","label":"林地","status":"试排","process":"圆形裁切","src":"demo:tree-alt"},
+      {"id":"M02","label":"山径","status":"试排","process":"圆形裁切","src":"demo:peak-alt"}
+    ]}
+  ]
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const element = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+
+// 内嵌几何图仅供模板演示，实际条目可直接引用同目录下的文件。
+function example(key) {
+  const icons = {
+    tree:'M60 28 38 60H48L30 86H90L72 60H82Z M60 86V97',
+    peak:'M20 88 50 37 62 56 73 41 101 88Z M39 57 50 64 61 56',
+    sun:'M24 78H96 M36 78a24 24 0 0 1 48 0 M60 27V38 M26 40 34 48 M94 40 86 48 M19 61H27 M93 61H101 M40 91H80',
+    water:'M19 45Q29 35 39 45T59 45 79 45 99 45 M19 62Q29 52 39 62T59 62 79 62 99 62 M19 79Q29 69 39 79T59 79 79 79 99 79'
+  };
+  const wide = key === "morning" || key === "evening";
+  const accent = key.endsWith("-alt") || key === "evening";
+  const glyph = icons[key.replace(/-alt$/, "")];
+  if (!wide && !glyph) return "";
+  const graphic = wide
+    ? '<rect width="320" height="180" fill="'+(accent?'#e9a483':'#e6e9d8')+'"/><circle cx="'+(accent?90:240)+'" cy="69" r="32" fill="#fff1bd"/><path fill="#7c9e91" d="M0 134 65 72 152 130 244 91 320 132V180H0Z"/><path fill="#295750" d="M0 119 91 151 182 81 320 160V180H0Z"/><path fill="#163530" d="M0 166Q94 122 192 158L320 135V180H0Z"/>'
+    : '<path d="'+glyph+'" fill="none" stroke="'+(accent?'#ac4a28':'#186459')+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  const box = wide ? "0 0 320 180" : "0 0 120 120";
+  return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'">'+graphic+'</svg>');
+}
+
+function source(path) {
+  if (typeof path !== "string" || !path.trim()) return "";
+  if (path.startsWith("demo:")) return example(path.slice(5));
+  if (path !== path.trim() || /[\\:?#%\u0000-\u001f]/.test(path) || path.startsWith("/") || path.split("/").includes("..")) return "";
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+const dialog = document.querySelector("dialog");
+let active;
+function preview(alternate) {
+  const path = alternate ? active.preview : active.src;
+  const stage = byId("stage");
+  byId("original").setAttribute("aria-pressed", String(!alternate));
+  byId("alternate").setAttribute("aria-pressed", String(alternate));
+  byId("detail").textContent = (alternate ? "对照图" : "原图") + " · " + path;
+  const image = new Image();
+  image.alt = active.label;
+  stage.replaceChildren(image);
+  const onError = () => {
+    if (stage.contains(image)) stage.replaceChildren(element("span", "无法载入，请核对文件", "status"));
+  };
+  image.onerror = onError;
+  const src = source(path);
+  if (src) image.src = src;
+  else onError();
+}
+function openPreview(item) {
+  active = item;
+  byId("caption").textContent = item.id + " · " + item.label;
+  byId("alternate").hidden = !item.preview;
+  byId("backdrop").setAttribute("aria-pressed", "false");
+  byId("stage").classList.remove("dark");
+  dialog.showModal();
+  preview(false);
+}
+byId("close").onclick = () => dialog.close();
+byId("original").onclick = () => preview(false);
+byId("alternate").onclick = () => preview(true);
+byId("backdrop").onclick = () => {
+  const enabled = byId("stage").classList.toggle("dark");
+  byId("backdrop").setAttribute("aria-pressed", String(enabled));
+};
+dialog.onclick = event => {
+  const r = dialog.getBoundingClientRect();
+  if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dialog.close();
+};
+
+function render(data) {
+  const main = document.querySelector("main");
+  const nav = document.querySelector("nav");
+  const ids = new Set();
+  for (const group of data.groups) {
+    if (!["square","wide","medal"].includes(group.shape)) throw Error("未知版式");
+    for (const item of group.items) {
+      const id = String(item.id ?? "").trim();
+      if (!id || ids.has(id)) throw Error("标识缺失或重复 " + id);
+      ids.add(id);
+    }
+  }
+  document.title = byId("title").textContent = data.title;
+  byId("intro").textContent = data.intro;
+  let ready = 0, failed = 0, pending = 0;
+  function counts() {
+    const loading = ids.size - ready - failed - pending;
+    byId("summary").textContent = "可读 " + ready + " / " + ids.size + " · 待补图 " + pending + " · 异常 " + failed + (loading ? " · 载入中 " + loading : "");
+    byId("summary").classList.toggle("warning", failed > 0);
+  }
+  data.groups.forEach((group, index) => {
+    const section = element("section");
+    section.id = "group-" + index;
+    const link = element("a", group.title + " " + group.items.length);
+    link.href = "#" + section.id;
+    nav.append(link);
+    const header = element("div", undefined, "heading");
+    header.append(element("h2", group.title), element("p", group.source + " · " + group.items.length + " 项"));
+    const grid = element("div", undefined, "grid " + group.shape);
+    section.append(header, grid);
+    main.append(section);
+    if (!group.items.length) grid.append(element("p", "此组暂无记录"));
+    for (const item of group.items) {
+      const card = element("article");
+      const frame = element("button", undefined, "frame");
+      frame.setAttribute("aria-label", "查看 " + item.id + " " + item.label);
+      const label = element("div", undefined, "name");
+      label.append(element("span", item.id, "id"), element("span", item.label));
+      const meta = element("div");
+      meta.append(element("span", item.status || "待核", "status"), element("small", item.process || "工艺未记录"));
+      card.append(frame, label, meta);
+      grid.append(card);
+      const missing = () => {
+        if (item.src) failed++;
+        else pending++;
+        frame.replaceWith(element("div", item.src ? "无法载入" : "待补图", "frame warning"));
+        if (item.src) card.append(element("p", item.src, "warning"));
+        counts();
+      };
+      const src = source(item.src);
+      if (!src) { missing(); continue; }
+      const img = new Image();
+      frame.disabled = true;
+      img.alt = item.label;
+      img.onload = () => { ready++; frame.disabled = false; counts(); };
+      img.onerror = missing;
+      frame.onclick = () => openPreview(item);
+      frame.append(img);
+      img.src = src;
+    }
+  });
+  counts();
+}
+try { render(JSON.parse(byId("catalog").textContent)); }
+catch (error) {
+  byId("summary").textContent = "清单不可用 · " + error.message;
+  byId("summary").className = "warning";
+}
+</script>
+</body>
+</html>

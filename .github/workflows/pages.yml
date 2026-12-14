@@ -1,16 +1,4 @@
-# Deploy the YushioWeb/ landing page to GitHub Pages.
-#
-# This workflow is INTENTIONALLY manual-only (workflow_dispatch).
-# It will NOT run on push. To deploy:
-#
-#   1. Commit + push this workflow file to the repo.
-#   2. GitHub repo → Settings → Pages → Source: "GitHub Actions".
-#   3. GitHub repo → Actions → "Deploy Landing Page" → Run workflow.
-#   4. After the run, the URL appears under the "github-pages" environment
-#      (typically https://<owner>.github.io/<repo>/).
-#
-# Deletion: delete this file to disable; or in Settings → Pages set Source to None.
-
+# Optional manual deployment of the static site.
 name: Deploy Landing Page
 
 on:
@@ -36,6 +24,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: YushioWeb
+          path: HanaWeb
       - id: deployment
         uses: actions/deploy-pages@v4

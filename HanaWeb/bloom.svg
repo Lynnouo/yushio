@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 610" fill="none">
+  <!-- Two ink impressions, with veins cut out of each leaf and petal. -->
+  <defs>
+    <g id="leaf">
+      <path fill="currentColor" d="M0 0Q27-92 96-115Q153-138 191-187Q186-125 147-85Q93-23 0 0Z"/>
+      <path stroke="#ddd8af" stroke-width="1.6" d="M1 0Q133-81 177-162"/>
+      <path stroke="#ddd8af" stroke-width=".9" stroke-linecap="round" d="
+        M21-13Q39-48 51-61M31-20Q54-61 73-80M47-32Q67-74 89-92M61-43Q85-85 110-103
+        M75-53Q102-96 128-115M94-69Q119-108 145-126M114-89Q131-116 156-134M133-109L165-145
+        M30-20Q50-24 69-34M49-33Q73-37 101-57M64-45Q93-49 122-74M81-58Q117-68 143-93
+        M99-74Q140-92 154-110M119-93Q155-110 165-131M139-116L169-141"/>
+    </g>
+    <g id="petal">
+      <path fill="currentColor" d="M-3 7C-30-19-96-89-90-153Q-89-181-62-192Q-51-201-42-201Q-35-201-32-196Q-27-216-5-220Q5-222 12-216Q27-222 41-204Q80-200 85-167C99-93 36-34-3 7Z"/>
+      <path stroke="#862823" opacity=".52" stroke-width="1.5" d="M-87-164C-96-112-47-36-9-7M15-13Q69-78 76-151"/>
+      <path stroke="#ffe4bd" opacity=".62" stroke-width="1.7" stroke-linecap="round" d="
+        M-17-32Q-67-95-75-153M-15-41Q-57-117-60-160M-21-78Q-47-134-46-176M-13-67Q-36-141-33-190
+        M-6-82Q-23-165-17-196M-3-101Q-9-174-4-199M2-79Q1-141 10-183M10-83Q24-169 21-197
+        M14-69Q40-153 37-187M17-62Q52-134 54-166M22-60Q61-123 67-159"/>
+      <path stroke="#fff0c8" opacity=".55" stroke-width="1" stroke-linecap="round" d="
+        M-70-150L-65-134M-54-172L-50-150M-41-166L-37-145M-28-185L-27-164M-13-195L-12-170
+        M15-184L12-153M31-171L24-141M46-169L43-153M68-141L61-117"/>
+      <path fill="#92251e" opacity=".6" d="M-17-4Q-34-63-59-119L-21-59L-30-108L-12-56L-18-120L-2-62L3-115L6-59L27-123L13-46L48-111L20-9Z"/>
+    </g>
+    <g id="anthers" stroke="#f7b343" fill="#f7b343" stroke-linecap="round">
+      <path stroke-width="2.8" d="M0 0Q-7-35-5-66M1 0Q7-26 8-60M5-4Q20-45 15-68M7 0Q25-24 27-54"/>
+      <ellipse cx="-5" cy="-65" rx="3.8" ry="5"/>
+      <ellipse cx="8" cy="-60" rx="3" ry="4"/>
+      <ellipse cx="15" cy="-68" rx="4" ry="5"/>
+      <ellipse cx="27" cy="-54" rx="3" ry="5" transform="rotate(30 27 -54)"/>
+    </g>
+    <g id="bud">
+      <path fill="#df4023" d="M0 1Q-46-21-37-61Q-32-89-8-91Q-2-101 8-92Q36-88 38-54Q35-23 0 1Z"/>
+      <path fill="#f57344" d="M0-7Q-20-36-9-88Q-4-97 9-90Q28-89 35-67Q3-70 0-7Z"/>
+      <path stroke="#ffce8e" stroke-width="1.5" d="M-10-59L-12-74M-17-49Q-28-75-20-81M-3-55Q1-79 12-86M-23-39Q-33-55-30-68"/>
+      <path fill="#31594f" d="M-2 5Q-49-8-40-69Q-25-36 4-17Q7-46 45-66Q45-14 16-2Q13 2-2 5Z"/>
+      <path stroke="#d8d4ae" stroke-width="1.4" d="M-2-3Q-24-20-36-47M-7-2Q-26-11-32-31M5-3Q22-36 37-53M12-4Q27-19 35-36"/>
+    </g>
+    <filter id="grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComposite in="mono" in2="SourceGraphic" operator="in" result="clipped"/>
+      <feComponentTransfer in="clipped" result="soft">
+        <feFuncA type="linear" slope=".45"/>
+      </feComponentTransfer>
+      <feBlend in="soft" in2="SourceGraphic" mode="overlay"/>
+    </filter>
+  </defs>
+  <g filter="url(#grain)">
+    <path stroke="#244d43" stroke-width="7" d="M258 598C321 476 300 369 352 239"/>
+    <path stroke="#31554a" stroke-width="4" d="M299 465Q245 377 113 348M278 543Q319 501 382 485"/>
+    <use href="#leaf" color="#244c42" transform="translate(280 537) rotate(-112) scale(.89 .88)"/>
+    <use href="#leaf" color="#64847b" transform="translate(302 461) rotate(13) scale(.8 .62)"/>
+    <use href="#leaf" color="#2b4f46" transform="translate(305 518) rotate(24) scale(1.17 .91)"/>
+    <use href="#leaf" color="#759381" transform="translate(376 488) rotate(71) scale(.63 .63)"/>
+    <use href="#leaf" color="#436b5f" transform="translate(208 381) rotate(-76) scale(.29 .27)"/>
+    <use href="#leaf" color="#6f9081" transform="translate(167 367) rotate(-146) scale(.48 .46)"/>
+    <use href="#bud" transform="translate(125 351) rotate(-31) scale(1.04)"/>
+    <g transform="translate(365 226) rotate(-6) scale(.96 .95)">
+      <use href="#petal" color="#cf3b27" transform="rotate(-17) scale(.98 .96)"/>
+      <use href="#petal" color="#e85234" transform="rotate(24) scale(1.06 .89)"/>
+      <use href="#petal" color="#d84329" transform="rotate(63) scale(1.15 1.01)"/>
+      <use href="#petal" color="#db3822" transform="rotate(106) scale(.99 .98)"/>
+      <use href="#petal" color="#c33220" transform="rotate(146) scale(.92 .88)"/>
+      <use href="#petal" color="#d53c24" transform="rotate(185) scale(1 .91)"/>
+      <use href="#petal" color="#dd462b" transform="rotate(223) scale(.97 .93)"/>
+      <use href="#petal" color="#ce311d" transform="rotate(261) scale(1.12 .96)"/>
+      <use href="#petal" color="#e94c2a" transform="rotate(301) scale(1 .97)"/>
+      <use href="#petal" color="#ee623d" transform="rotate(0) scale(.93 .77)"/>
+      <use href="#petal" color="#f36a40" transform="rotate(52) scale(1.12 .78)"/>
+      <use href="#petal" color="#eb542f" transform="rotate(105) scale(.85 .68)"/>
+      <use href="#petal" color="#f97742" transform="rotate(152) scale(.82 .69)"/>
+      <use href="#petal" color="#ec4e28" transform="rotate(204) scale(1.02 .75)"/>
+      <use href="#petal" color="#f77844" transform="rotate(255) scale(.95 .78)"/>
+      <use href="#petal" color="#f96d3b" transform="rotate(309) scale(.93 .73)"/>
+      <circle r="50" fill="#482a21"/>
+      <use href="#anthers"/>
+      <use href="#anthers" transform="rotate(36) scale(.96)"/>
+      <use href="#anthers" transform="rotate(72) scale(1.1)"/>
+      <use href="#anthers" transform="rotate(108) scale(.94)"/>
+      <use href="#anthers" transform="rotate(144) scale(1.04)"/>
+      <use href="#anthers" transform="rotate(180) scale(.94)"/>
+      <use href="#anthers" transform="rotate(216)"/>
+      <use href="#anthers" transform="rotate(252) scale(.93)"/>
+      <use href="#anthers" transform="rotate(288) scale(1.09)"/>
+      <use href="#anthers" transform="rotate(324)"/>
+      <circle r="35" fill="#3b3325" stroke="#572921" stroke-width="9" stroke-dasharray="3 5"/>
+      <g stroke="#ffcc61" stroke-width="4" stroke-linecap="round">
+        <circle r="27" stroke-dasharray=".1 9.8"/>
+        <circle r="18" stroke-dasharray=".1 10.2"/>
+        <circle r="9" stroke-dasharray=".1 9.3"/>
+        <circle r="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

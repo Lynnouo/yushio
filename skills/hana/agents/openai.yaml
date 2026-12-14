@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 合作助手"
+  short_description: "把创作方向、独立判断、实施和验收连接起来，按任务选择合适的方法"
+  default_prompt: "使用 $hana，先找出这次交付最重要的判断，再按范围完成并验证。"

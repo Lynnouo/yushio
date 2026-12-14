@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · HTML 图鉴"
+  short_description: "追踪图鉴页面、数据源、设计规格与交付证据，防止版本和引用漂移"
+  default_prompt: "使用 $hana-html-codex，确认可编辑来源，核验图鉴条目、页面消费和离线交付范围。"

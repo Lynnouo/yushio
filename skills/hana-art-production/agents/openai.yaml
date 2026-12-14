@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 美术生产"
+  short_description: "从样张和认可基准扩展到批量加工、入版与真实使用环境验收"
+  default_prompt: "使用 $hana-art-production，确认样张与使用尺寸，在本次范围检查加工和入版的一致性。"

@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "mode": "example",
+  "scope": "练习册导出与交付",
+  "revision": "r3",
+  "entries": [
+    {
+      "id": "page-title",
+      "kind": "data",
+      "label": "页面标题",
+      "source": "data/columns.json#title",
+      "lifecycle": "active",
+      "summary": "新格式保留标题中的换行与双引号，空标题使用默认名称。",
+      "refs": [],
+      "evidence": [
+        {"type": "runtime", "result": "pass", "revision": "r3", "artifact": "checks/title-roundtrip"}
+      ]
+    },
+    {
+      "id": "duration",
+      "kind": "data",
+      "label": "练习时长",
+      "source": "data/columns.json#durationMs",
+      "lifecycle": "active",
+      "summary": "导出整数毫秒。抽查 250、2750 和 0，区分单位变化与零值遗漏。",
+      "refs": [],
+      "evidence": [
+        {"type": "manual", "result": "pass", "revision": "r2", "artifact": "checks/time-readback"}
+      ]
+    },
+    {
+      "id": "subtitle",
+      "kind": "data",
+      "label": "副标题",
+      "lifecycle": "active",
+      "summary": "编辑界面预留了副标题。需要核对导出数据的来源与读取位置。",
+      "refs": []
+    },
+    {
+      "id": "duration-old",
+      "kind": "data",
+      "label": "整秒时长",
+      "lifecycle": "removed",
+      "decision": "新导出格式在 r3 改用毫秒。迁移说明中仍需列出旧字段。",
+      "summary": "历史格式将时长取整到秒。区分迁移说明和仍在读取旧字段的实现。",
+      "refs": []
+    },
+    {
+      "id": "format-guide",
+      "kind": "doc",
+      "label": "格式与兼容约定",
+      "source": "docs/format.md",
+      "lifecycle": "active",
+      "summary": "现行格式保留毫秒。旧字段只用于解释导入迁移。核对发布包是否遵循此约定。",
+      "refs": ["page-title", "duration", "duration-old"],
+      "evidence": [
+        {"type": "static", "result": "pass", "revision": "r3", "artifact": "checks/format-review"}
+      ]
+    },
+    {
+      "id": "manual",
+      "kind": "doc",
+      "label": "编辑与导出手册",
+      "source": "docs/export.md",
+      "lifecycle": "active",
+      "summary": "从编辑页导出再重开同一练习。手册引用了尚未列入清单的打印说明。",
+      "refs": ["format-guide", "print-guide", "subtitle"],
+      "evidence": [
+        {"type": "static", "result": "partial", "revision": "r3", "artifact": "checks/manual-links"}
+      ]
+    },
+    {
+      "id": "menu",
+      "kind": "module",
+      "label": "导出菜单",
+      "source": "src/menu",
+      "lifecycle": "active",
+      "entrypoint": true,
+      "summary": "从菜单选择新格式，旧格式仍在兼容期内可见。",
+      "refs": ["writer", "old-writer"],
+      "evidence": [
+        {"type": "build", "result": "pass", "revision": "r3", "artifact": "checks/menu-build"}
+      ]
+    },
+    {
+      "id": "writer",
+      "kind": "module",
+      "label": "新版导出器",
+      "source": "src/export/current",
+      "lifecycle": "active",
+      "summary": "开发目录的输出正确，交付包内读回的时长不符。检查打包清单和文件指纹。",
+      "refs": ["page-title", "duration"],
+      "evidence": [
+        {"type": "build", "result": "pass", "revision": "r3", "artifact": "checks/writer-build"},
+        {"type": "runtime", "result": "fail", "revision": "r3", "artifact": "checks/package-readback"}
+      ]
+    },
+    {
+      "id": "old-writer",
+      "kind": "module",
+      "label": "旧版导出器",
+      "source": "src/export/compat",
+      "lifecycle": "deprecated",
+      "decision": "兼容写入仍有使用者。核实迁移完成情况再决定何时移除。",
+      "summary": "旧版入口仍读取整秒字段，需要复核兼容范围。",
+      "refs": ["duration-old"],
+      "evidence": [
+        {"type": "simulation", "result": "pass", "revision": "r3", "artifact": "checks/compat"}
+      ]
+    }
+  ]
+}

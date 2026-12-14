@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 品牌识别"
+  short_description: "依据品牌定位建立可复用的视觉识别规则，在实际媒介中检验效果"
+  default_prompt: "使用 $hana-vi，把品牌识别目标转成可在不同媒介执行的规则和检验方式。"

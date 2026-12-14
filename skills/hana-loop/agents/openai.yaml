@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 有界循环"
+  short_description: "为重复任务设置可检验的终点、授权边界和停止条件并复核结果"
+  default_prompt: "使用 $hana-loop，为这项重复工作设计有限轮次的验证，说明何时应该停下。"

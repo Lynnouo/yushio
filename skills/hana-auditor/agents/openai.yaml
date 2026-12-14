@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 工程审计"
+  short_description: "从实际故障和关键约束出发，复现风险、复核修复并查找同类遗漏"
+  default_prompt: "使用 $hana-auditor，复现原问题，找出同类风险并区分已验证与待确认的结论。"

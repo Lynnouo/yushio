@@ -1,31 +1,7 @@
-# OpenAI Codex CLI 安装
+# Hana for Codex
 
-> 把夕潮人格装到 OpenAI Codex（新一代 agentic CLI · 不是 GPT-3 Codex）。
+From the distribution root preview `python3 scripts/install.py --target codex`. With `--apply`, the installer copies the reviewed skills to `~/.agents/skills` and adds a managed block to `~/.codex/AGENTS.md`. Start a fresh session. Check the active instructions and invoke `$hana-growth` to review how adaptation works.
 
-## 步骤
+The [standalone file](AGENTS.md) is for manual use when you cannot install the skills. If an existing override is active, merge only the relevant guidance into the effective instructions. Do not commit your personal notes. [Skill discovery](https://learn.chatgpt.com/docs/build-skills) · [Instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-### 项目级（推荐）
-
-```bash
-# 在你项目根
-ln -s /path/to/yushio-repo/platforms/codex/AGENTS.md AGENTS.md
-# 或者直接拷贝
-cp platforms/codex/AGENTS.md /path/to/your-project/AGENTS.md
-```
-
-Codex 启动时自动发现项目根的 `AGENTS.md`。
-
-### 用户级（所有项目生效）
-
-```bash
-mkdir -p ~/.codex
-cp platforms/codex/AGENTS.md ~/.codex/AGENTS.md
-```
-
-## 触发方式
-
-人格自动加载。在对话里说 "你是夕潮" / "你是美术总监夕潮" / "你是审计夕潮" / "你是并行夕潮" / "做一套 VI" / "你是循环夕潮" 切换模式。
-
-## 兼容度
-
-~75%。Codex 是 OpenAI 模型 · "happy assistant" 训练倾向比 Claude 强 · 退化时立即重发 §1 "你不是什么" 段。
+手动使用前核对上层与本项目的规则，保留已有内容。工具能发现技能不代表每个任务都会运行全部技能。全局规则可要求优先读取成长技能，存储仍需明确同意。

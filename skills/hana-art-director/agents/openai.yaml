@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 美术方向"
+  short_description: "把目标感受和受众转成可比较的视觉方案，用样张判断取舍"
+  default_prompt: "使用 $hana-art-director，结合目标受众和使用场景判断优先保留的视觉特征。"

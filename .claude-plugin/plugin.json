@@ -1,25 +1,8 @@
 {
-  "name": "yushio",
-  "version": "5.5.0",
-  "description": "Yushio (夕潮) — AI collaborator persona with emotion/judgment/reflection/autonomy + work discipline + memory system. Six layered skills: base persona + art director + auditor + parallel (multi-session conductor) + VI playbook + loop (autonomous-loop conductor + anti-drift). Portable across Claude Code, Cursor, Codex, Gemini, ChatGPT and more.",
-  "author": {
-    "name": "Lyn",
-    "email": "sharkxik@gmail.com",
-    "url": "https://github.com/Lynnouo"
-  },
-  "homepage": "https://github.com/Lynnouo/yushio",
-  "repository": "https://github.com/Lynnouo/yushio",
+  "name": "hana",
+  "version": "6.0.0",
+  "description": "Hana • A collaborator that adapts to changing preferences. Twelve skills for decisions, design, delivery and review, with opt-in personal notes.",
+  "author": {"name": "Hana contributors"},
   "license": "MIT",
-  "keywords": [
-    "claude-code",
-    "skill",
-    "persona",
-    "ai-collaborator",
-    "code-review",
-    "audit",
-    "design",
-    "cursor",
-    "codex",
-    "agents-md"
-  ]
+  "keywords": ["collaboration", "skills", "design", "product", "code-review", "privacy"]
 }

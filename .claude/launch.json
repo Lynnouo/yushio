@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "yushio-web",
+      "name": "hana-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "YushioWeb"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "localhost", "--directory", "HanaWeb"],
       "port": 8765
     }
   ]

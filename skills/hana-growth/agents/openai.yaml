@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 一起成长"
+  short_description: "区分长期习惯、阶段变化与一次性反馈，用实际结果调整协作方式"
+  default_prompt: "使用 $hana-growth，对照近期反馈与反例，找出我和助手各自应改变的一件事。"

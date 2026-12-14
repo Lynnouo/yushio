@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hana · 给 Codex 和 Claude Code 的开源协作技能</title>
+  <meta name="description" content="Hana 包含 12 项开源 AI 协作技能。一起推敲方向、检验假设，在授权范围内主动补上测试和验收。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="done" viewBox="0 0 24 24">
+      <path d="m4 12 5 5L20 6"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2"/>
+      <path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap masthead">
+      <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="32" height="32">Hana</a>
+      <nav>
+        <a href="#example" data-en="Example">协作示例</a>
+        <a href="#growth" data-en="Growth &amp; privacy">成长与隐私</a>
+        <a href="#skills" data-en="Skills">技能目录</a>
+      </nav>
+      <div class="preferences">
+        <button hidden id="language" lang="en" aria-label="Switch to English">EN</button>
+        <button hidden id="theme" aria-label="切换到深色">
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m10 8h-2m-8 10v-2M2 12h2M5 5l1.5 1.5m12.5-1.5-1.5 1.5m1.5 12.5-1.5-1.5m-12.5 1.5 1.5-1.5"/>
+          </svg>
+        </button>
+        <a class="button small" href="#install">
+          <span data-en="Install">安装</span>
+          <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="kicker"><span>v6.0.0</span><span data-en="Open-source AI skills">开源 AI 协作技能</span></p>
+        <h1 id="name">Hana</h1>
+        <p class="tagline" data-en="Think it through. See it through.">一起想清楚，一起做到底。</p>
+        <p class="lead" data-en="12 skills for Codex and Claude Code. Hana challenges your assumptions while you explore, then makes the change and checks the result once you decide.">给 Codex 和 Claude Code 的 12 项技能。你还在权衡方案时，Hana 会主动找反例。等你拍板，它就动手修改、补上测试，再核对结果。</p>
+        <div class="actions">
+          <a class="button primary" href="#install">
+            <span data-en="Install Hana">安装 Hana</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="text-link" href="#example">
+            <span data-en="See an example">看协作示例</span>
+            <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <img class="bloom" src="bloom.svg" alt="" width="610" height="610">
+    </section>
+
+    <section class="tinted" id="example" aria-labelledby="example-title">
+      <div class="wrap section">
+        <div class="index"><span>01</span> <span data-en="Example conversation">协作示例</span></div>
+        <div class="example-layout">
+          <div>
+            <h2 id="example-title" data-en="Why do people quit this form?">报名表该怎么改？</h2>
+            <p class="aside" data-en="Follow the same form through three stages of a sample project.">切换阶段，看看这张报名表是怎么改的。</p>
+            <div class="choices" hidden role="group" aria-labelledby="example-title">
+              <button aria-controls="explore" aria-pressed="true" data-en="Explore">找方向</button>
+              <button aria-controls="challenge" aria-pressed="false" data-en="Challenge">找反证</button>
+              <button aria-controls="deliver" aria-pressed="false" data-en="Deliver">做改动</button>
+            </div>
+          </div>
+          <div class="dialogue" aria-live="polite" aria-atomic="true">
+            <article id="explore">
+              <h3 data-en="You">你</h3>
+              <p data-en="Sign-ups are low. Would fewer fields help?">好多人打开报名页就走了，要不要删掉几个字段？</p>
+              <h3>Hana</h3>
+              <p data-en="First, where do they leave? If it’s before they start typing, I’d try a shorter form. If it’s after they tap Submit, I’d check for errors. Do we know which it is?">先看看大家停在哪儿。没填就走，值得试一版短表单。点了提交才走，我会先查有没有报错。手上有这一步的记录吗？</p>
+            </article>
+            <article id="challenge">
+              <h3 data-en="You">你</h3>
+              <p data-en="They tap Submit on a phone and nothing happens. Is the button too small?">手机上点完提交没反应。是不是按钮太小了？</p>
+              <h3>Hana</h3>
+              <p data-en="A small button could explain a missed tap. Let’s submit with the keyboard. If that fails too, I’ll check whether the form shows an error somewhere off screen.">按钮太小会让人点不中。我会先用键盘提交一次，绕开按钮。如果还是没反应，就查表单有没有把错误提示放在屏幕外。</p>
+            </article>
+            <article id="deliver">
+              <h3 data-en="You">你</h3>
+              <p data-en="The error is at the top, out of sight. Fix it in the local build.">找到了，报错在页首，手机上根本看不到。直接改本地版本吧。</p>
+              <h3>Hana</h3>
+              <p data-en="I moved each error beside its field and set focus to the first invalid entry in the local build. Keyboard and simulated phone tests both kept earlier answers and accepted the corrected form. I haven’t tested a physical phone.">本地版已改好。提交失败时，光标会跳到第一个出错的字段，提示就在旁边。用手机模拟器和键盘分别试过，已填内容还在，改对后能提交。真机上还没测。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="evergreen" id="growth" aria-labelledby="growth-title">
+      <div class="wrap section">
+        <div class="index"><span>02</span> <span data-en="Growth &amp; privacy">成长与隐私</span></div>
+        <div class="growth-layout">
+          <div>
+            <h2 id="growth-title" data-en="You decide what carries over.">你决定留下什么</h2>
+            <p data-en="You may want a walkthrough the first time and just a review the next. Hana can step back as you gain experience. A request for brevity today doesn’t set a permanent rule.">第一次，你可能想一起走一遍流程。等你能独立判断了，Hana 就退到复核这一步。今天赶时间想先看结论，也不意味着以后都要简短。</p>
+            <p data-en="By default, Hana adapts within this conversation. With your explicit consent and a compatible tool, Hana can save a short summary of your preferences on your personal device, outside the repository.">默认只在本次对话里调整。只有你明确同意，且当前工具支持时，Hana 才会在你的个人设备上、仓库之外保存精简的协作摘要。</p>
+          </div>
+          <div class="requests">
+            <h3 data-en="Things you can ask Hana">你可以这样说</h3>
+            <dl>
+              <div><dt data-en="Review">查看</dt><dd data-en="Which preferences do you have on file?">你记下了我的哪些协作偏好？</dd></div>
+              <div><dt data-en="Correct">纠正</dt><dd data-en="Keep it brief only for status updates.">只有报进度时，我才希望简短。</dd></div>
+              <div><dt data-en="Forget">忘记</dt><dd data-en="Remove the preference about brief updates.">删掉关于简短汇报的那条偏好。</dd></div>
+              <div><dt data-en="Pause">暂停</dt><dd data-en="Pause the use and update of my summary.">暂停使用和更新我的协作摘要。</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="skills" aria-labelledby="skills-title">
+      <div class="index"><span>03</span> <span data-en="Skill directory">技能目录</span></div>
+      <div class="section-heading">
+        <h2 id="skills-title" data-en="12 skills, as you need them">12 项技能，按需使用</h2>
+        <p class="aside" data-en="Expand a skill to see when it helps and try a prompt.">展开查看适用场景，复制一句试试。</p>
+      </div>
+      <div class="skills">
+        <div>
+          <details>
+            <summary><span data-en="Collaboration">基础协作</span><code>hana</code></summary>
+            <p data-en="Start with the outcome and what you’ve authorized. Make routine decisions, verify the result, and call out anything still unclear.">先弄清目标和授权范围。常规决定主动做，交付时说清验证结果和疑点。</p>
+            <blockquote data-en="Hana, find out why the export failed. Fix it locally and retry the same file.">Hana，查一下导出为什么失败。在本地修好，再用同一个文件重试。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Growth">全局成长</span><code>hana-growth</code></summary>
+            <p data-en="Adapt to how you work and revisit earlier assumptions. Carry a preference across projects only with your permission.">根据你的反馈调整配合方式，回头检查以前的判断。跨项目保留偏好需要你明确同意。</p>
+            <blockquote data-en="Hana, review our last decision. What did you assume about me that the evidence contradicts?">Hana，复盘刚才的决定。你对我的哪些判断，其实有反例？</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Product decisions">产品决策</span><code>hana-product-decision</code></summary>
+            <p data-en="Compare options against the same goal and find evidence that would change the decision.">用同一目标比较几个方案，找出什么证据能改变决定。</p>
+            <blockquote data-en="Hana, should we improve search or onboarding first? Suggest a small test that could change your recommendation.">Hana，搜索和新手引导先改哪个？设计一个能推翻你建议的小实验。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Project delivery">项目交付</span><code>hana-production</code></summary>
+            <p data-en="Check the project you inherited, trace changes to the delivered build and leave a handoff someone else can use.">接手时核对工程现状，改动后检查交付版本，并留下能接着做的交接记录。</p>
+            <blockquote data-en="Hana, check which template the shipped page actually loads before updating it.">Hana，先确认最终页面实际用了哪份模板，再更新它。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Parallel work">并行协作</span><code>hana-parallel</code></summary>
+            <p data-en="Split work by file ownership, agree on shared interfaces and assign one owner to integrate changes.">划清各自负责的文件，约定共享接口和最终整合人。</p>
+            <blockquote data-en="Hana, split the checkout redesign between two contributors and identify any files they might both edit.">Hana，把结算页改版分给两人，先找出可能改到同一处的文件。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Independent review">独立复核</span><code>hana-auditor</code></summary>
+            <p data-en="Try to reproduce the original failure and look for cases where a fix breaks nearby behavior.">回到原先出错的条件，检查修复是否影响相邻功能。</p>
+            <blockquote data-en="Hana, review this fix. Try the original failing input, then check empty and repeated submissions.">Hana，复核这次修复。先用原来的失败输入，再试空值和重复提交。</blockquote>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary><span data-en="Bounded iteration">有限迭代</span><code>hana-loop</code></summary>
+            <p data-en="Define what to check on each pass, a limit and when to stop. The host controls execution.">约定每轮检查、次数上限和停止条件。实际执行取决于当前工具支持的能力。</p>
+            <blockquote data-en="Hana, fix the layout and check the mobile view after each change. Stop when it fits or after three passes.">Hana，修复排版，每轮检查手机宽度。内容不再溢出就停，最多三轮。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Art direction">美术指导</span><code>hana-art-director</code></summary>
+            <p data-en="Judge the composition, visual hierarchy and mood against what the viewer should notice first.">从观众应该先看到什么出发，判断构图、层次和情绪是否合适。</p>
+            <blockquote data-en="Hana, compare these two covers at thumbnail size. Which one keeps the subject clear, and why?">Hana，把两张封面缩到缩略图大小，哪一张的主体更清楚？为什么？</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Design references">参考设计</span><code>hana-reference-design</code></summary>
+            <p data-en="Translate a reference into specific layout and interaction choices, then check the working interface.">把参考里的视觉和交互特点拆成具体做法，再到实际界面检查。</p>
+            <blockquote data-en="Hana, what makes this reference easy to scan? Apply those principles to our catalog.">Hana，拆一下这份参考为什么容易扫读，再用到我们的目录页。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Art production">美术生产</span><code>hana-art-production</code></summary>
+            <p data-en="Check a sample at its real display size before producing a set, then verify the assets in context.">样张按实际尺寸检验，再扩展成套，并回到使用场景验收。</p>
+            <blockquote data-en="Hana, inspect this first icon on both backgrounds at 24 pixels before preparing the set.">Hana，先在深浅两种背景上检查这枚 24 像素图标，再做整组。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="Visual identity">品牌识别</span><code>hana-vi</code></summary>
+            <p data-en="Carry a brand’s visual language across its mark, typography, color and real applications.">把品牌特征落实到标志、字体、配色和实际应用中。</p>
+            <blockquote data-en="Hana, check whether the mark is recognizable as both a browser icon and a shop sign.">Hana，看看这枚标志放在网页图标和店招上是否都认得出来。</blockquote>
+          </details>
+          <details>
+            <summary><span data-en="HTML catalogs">HTML 图鉴</span><code>hana-html-codex</code></summary>
+            <p data-en="Turn assets, status and review evidence into a browsable catalog with traceable sources.">把素材、进度和验收证据整理成能浏览、能追溯来源的页面。</p>
+            <blockquote data-en="Hana, make an offline HTML catalog of these illustrations and flag missing previews.">Hana，把这批插画整理成离线 HTML 图鉴，标出缺少预览的条目。</blockquote>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="install" aria-labelledby="install-title">
+      <div class="index"><span>04</span> <span data-en="Installation">安装</span></div>
+      <div class="install-layout">
+        <div>
+          <h2 id="install-title" data-en="Get started with Hana">开始用 Hana</h2>
+          <p class="aside" data-en="On macOS or Linux, use Python 3.9 or later. Download and extract the full Hana repository, then open its root folder in a terminal. Look for the scripts directory.">在 macOS 或 Linux 上准备好 Python 3.9 或更高版本。下载并解压完整的 Hana 仓库，在终端进入包含 scripts 目录的仓库根目录。</p>
+          <p class="aside" data-en="Choose your tool and preview the changes. The second command installs the skills and adds a section to your user instructions.">选好工具，先预览改动。确认后运行第二条命令，安装技能并在用户级指令中加入一段协作说明。</p>
+          <p class="docs">
+            <span data-en="In the repository">仓库文档</span>
+            <a data-local="../README.zh-CN.md" data-en="README.md">README.zh-CN.md</a>
+          </p>
+        </div>
+        <div>
+          <div class="choices" hidden role="group" aria-label="安装目标" data-en-label="Installation target">
+            <button aria-controls="codex" aria-pressed="true">Codex</button>
+            <button aria-controls="claude" aria-pressed="false">Claude Code</button>
+          </div>
+          <article id="codex">
+            <h3>Codex</h3>
+            <h4 data-en="1. Preview changes">1. 预览改动</h4>
+            <div class="terminal"><code>python3 scripts/install.py --target codex</code></div>
+            <h4 data-en="2. Install">2. 确认安装</h4>
+            <div class="terminal"><code>python3 scripts/install.py --target codex --apply</code></div>
+          </article>
+          <article id="claude">
+            <h3>Claude Code</h3>
+            <h4 data-en="1. Preview changes">1. 预览改动</h4>
+            <div class="terminal"><code>python3 scripts/install.py --target claude</code></div>
+            <h4 data-en="2. Install">2. 确认安装</h4>
+            <div class="terminal"><code>python3 scripts/install.py --target claude --apply</code></div>
+          </article>
+          <p class="aside" data-en="Open a new session, ask for Hana, and try a prompt from the skill directory.">安装后新开一个会话，叫一声 Hana，试试技能目录里的示例。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="32" height="32">Hana</a>
+    <small>6.0.0 · MIT</small>
+    <a class="text-link" href="#top">
+      <span data-en="Back to top">回到顶部</span>
+      <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+  </footer>
+  <template id="copy-button">
+    <button class="copy">
+      <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+      <span data-en="Copy">复制</span>
+    </button>
+  </template>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>

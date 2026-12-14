@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 并行协作"
+  short_description: "划分独立写入范围与共享资源，按依赖关系集成并组织独立复核"
+  default_prompt: "使用 $hana-parallel，判断哪些工作可以并行，安排共享部分的负责人和集成条件。"

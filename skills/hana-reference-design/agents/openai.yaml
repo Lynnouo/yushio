@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 参考与交互"
+  short_description: "从真实操作和参考中分离现象与原因，验证信息层级及使用体验"
+  default_prompt: "使用 $hana-reference-design，对照参考和实际操作，找到影响用户判断的主要差异。"

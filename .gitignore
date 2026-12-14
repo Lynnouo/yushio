@@ -12,3 +12,14 @@ dist/
 build/
 .cache/
 *.log
+
+# Private agent settings, profiles and local diagnostics
+.claude/settings.local.json
+.hana/
+growth.json
+growth-*.json
+.growth*.hana-pending
+user-profile.*
+*.local.*
+*.session.*
+*.bak

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>交付核查</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f2;--ink:#1e302d;--weak:#50635f;--rule:#ced8d1;
+  --teal:#115c50;--pale:#e3f0ea;--amber:#874321;--sand:#faecdb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,sans-serif}
+main{max-width:1168px;padding:36px clamp(18px,4vw,48px) 52px;margin:auto}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.3;margin:8px 0;letter-spacing:-.025em}
+h2{font-size:24px;line-height:1.4}
+h3{font-size:15px;margin:24px 0 10px}
+ul{list-style:none;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;padding:0;background:none;border:none;min-height:42px}
+button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid #196eaa;outline-offset:2px}
+button:hover{text-decoration:underline;text-underline-offset:4px}
+main,section,article,aside,li,button,div{min-width:0;overflow-wrap:anywhere}
+.muted,small{color:var(--weak);font-size:13px}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.meta strong{font-size:14px;color:var(--teal)}
+.tag{font-size:12px;line-height:1.5;padding:3px 8px;font-weight:600;background:var(--pale);color:var(--teal);border-radius:5px}
+.warn{color:var(--amber);background:var(--sand)}
+header{padding:0 0 22px;border-bottom:1px solid var(--rule)}
+.headline{display:flex;align-items:end;gap:18px;justify-content:space-between;flex-wrap:wrap}
+#totals{display:flex;gap:24px;padding-bottom:3px;color:var(--weak);font-size:14px}
+#totals b{display:block;color:var(--ink);font:600 32px/1.25 system-ui}
+#totals .flagged{color:var(--amber)}
+#views{display:flex;gap:clamp(12px,3vw,36px);margin:16px 0}
+#views button{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:3px solid transparent;color:var(--weak);font-weight:550}
+#views button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+#views small{font:500 13px/1.5 ui-monospace,monospace}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#query{flex:1;min-width:160px;max-width:380px;border:1px solid #aabbb3;border-radius:6px;background:white;padding:9px 11px}
+label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:40px}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
+#clear{color:var(--teal);padding:0 6px}
+#count{margin-left:auto}
+#workspace{display:grid;grid-template-columns:minmax(220px,29%) 1fr;gap:24px;margin-top:20px;align-items:start}
+#items{max-height:65vh;overflow:auto;padding:3px}
+#items button{display:block;text-align:left;width:100%;padding:14px 16px;border-bottom:1px solid var(--rule);border-left:3px solid transparent}
+#items button[aria-current=true]{background:var(--pale);border-left-color:var(--teal)}
+#items strong{font-size:16px}
+#items small{display:block;margin-top:4px}
+article{padding:clamp(18px,3vw,32px);border:1px solid var(--rule);background:white;border-radius:10px}
+article>p{margin:10px 0}
+#detail .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#detail .meta{margin-top:6px}
+#detail .note{color:var(--weak);border-left:3px solid var(--rule);padding-left:12px}
+.relations{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.relations>section{padding:10px 14px 12px;border-top:2px solid #8bb3a6;background:#f4f8f6}
+.relations h3{margin:0 0 6px}
+.relations button{color:var(--teal);text-align:left;display:block;width:100%;border-top:1px solid var(--rule)}
+.relations li small{display:block}
+.evidence li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--rule);padding:11px 0}
+.evidence code{font:13px/1.5 ui-monospace,monospace;color:var(--weak)}
+#empty{padding:32px 0}
+#back,#back[hidden]{display:none}
+footer{margin-top:24px;color:var(--weak);font-size:13px}
+summary{cursor:pointer}
+@media(max-width:700px){
+  main{padding-top:22px}
+  .headline{gap:12px}
+  #totals{gap:20px}
+  #totals b{display:inline;font-size:21px;margin-right:5px}
+  #workspace{display:block}
+  #items{max-height:304px;margin-bottom:12px}
+  #items button{padding:9px 12px}
+  #back{display:block;color:var(--teal)}
+  #query{min-width:100%;max-width:none}
+  #views{justify-content:space-between;gap:4px}
+  #views button{font-size:14px;gap:4px}
+  .relations{grid-template-columns:1fr;gap:10px}
+  .bar{gap:4px 12px}
+}
+@media print{
+  body{background:white}
+  #views,.bar,#items,#back,#back[hidden]{display:none}
+  #workspace{display:block}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="meta"><strong>交付核查</strong><span id="mode" class="tag"></span><small id="revision"></small></div>
+  <div class="headline"><div><h1 id="title">请先用生成器载入清单</h1>
+    <p class="muted" id="scope">此文件是页面模板，生成后可直接离线打开。</p></div><div id="totals"></div></div>
+</header>
+<noscript>浏览此页需要启用 JavaScript，也可直接查看生成的 JSON 清册。</noscript>
+<section id="panel" hidden>
+  <nav id="views" aria-label="视图"></nav>
+  <div class="bar">
+    <input type="search" id="query" autocomplete="off" placeholder="在本视图搜索名称、编号或来源" aria-label="在本视图搜索名称、编号或来源">
+    <label><input type="checkbox" id="flagged">只看待核项</label>
+    <button type="button" id="clear">重置筛选</button>
+    <span id="count" class="muted" role="status"></span>
+  </div>
+  <p id="empty" hidden></p>
+  <div id="workspace">
+    <aside aria-label="条目"><ul id="items"></ul></aside>
+    <article id="detail" aria-label="详情"></article>
+  </div>
+  <button id="back" type="button">返回列表</button>
+  <footer><details><summary>覆盖范围与输入指纹</summary><p id="hash"></p>
+    <p>页面只展示清单声明的关系。证据位置是定位信息，未读取文件或核验测试结果。待核项按条目去重。</p>
+  </details></footer>
+</section>
+</main>
+<script id="report" type="application/json"><!--DATA--></script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const source = byId("report").textContent.trim();
+if (source.startsWith("{")) start(JSON.parse(source));
+
+function start(report) {
+  const views = {data:"数据流向", doc:"文档审阅", module:"模块关系"};
+  const states = {active:"在用", deprecated:"待迁移", removed:"已移除"};
+  const levels = {static:"静态检查", build:"构建", simulation:"模拟", runtime:"运行时", manual:"人工操作", user:"用户反馈"};
+  const results = {pass:"通过", partial:"部分验证", fail:"失败"};
+  const issues = {no_source:"缺少来源", no_sink:"未见使用方", no_caller:"未见调用方",
+    unresolved:"引用未收录", no_evidence:"未附证据", old_evidence:"只有旧版证据",
+    failed:"本版有失败项", partial:"本版仅部分验证", deprecated_with_refs:"待迁移仍有引用", removed_with_refs:"已移除仍有引用"};
+  const names = {data:["依赖的数据","使用或引用本项"], doc:["文档指向","引用本文"], module:["依赖项","调用或引用本模块"]};
+  const index = new Map(report.entries.map(item => [item.id,item]));
+  const query = byId("query"), flagged = byId("flagged"), detail = byId("detail");
+  const element = (name, text, style) => {
+    const el = document.createElement(name);
+    if (text !== undefined) el.textContent = text;
+    if (style) el.className = style;
+    return el;
+  };
+  const button = (text, callback) => {
+    const el = element("button",text);
+    el.type = "button";
+    el.addEventListener("click",callback);
+    return el;
+  };
+  let view = report.entries[0].kind;
+  let active = report.entries[0].id;
+  document.title = report.scope + " · 交付核查";
+  byId("title").textContent = report.scope;
+  byId("scope").textContent = "仅统计清单内的声明，未自动核验实际交付物。";
+  byId("mode").textContent = report.mode === "example" ? "示例数据" : "项目清单";
+  byId("revision").textContent = "版本 " + report.revision;
+  byId("hash").textContent = "清单格式 " + report.schema_version + " · SHA-256 " + report.manifest_sha256;
+  for (const [value, caption, style] of [[report.stats.total,"全部条目",""],[report.stats.flagged,"待核条目","flagged"]]) {
+    const p = element("p");
+    p.append(element("b",value,style),caption);
+    byId("totals").append(p);
+  }
+  function reset() {
+    query.value = "";
+    flagged.checked = false;
+  }
+  function jump(item) {
+    reset();
+    view = item.kind;
+    active = item.id;
+    render();
+    detail.querySelector("h2").focus();
+  }
+  function related(ids, heading) {
+    const section = element("section");
+    section.append(element("h3",heading + " · " + ids.length));
+    if (!ids.length) section.append(element("small","未列出关系"));
+    const list = element("ul");
+    for (const id of ids) {
+      const li = element("li");
+      const target = index.get(id);
+      if (target) {
+        const link = button(target.label, () => jump(target));
+        link.append(element("small",views[target.kind] + " · " + states[target.lifecycle]));
+        li.append(link);
+      } else {
+        li.append(element("span",id + " · 未收录","tag warn"));
+      }
+      list.append(li);
+    }
+    section.append(list);
+    return section;
+  }
+  function show(item) {
+    const heading = element("h2",item.label);
+    heading.tabIndex = -1;
+    const meta = element("div",undefined,"meta");
+    meta.append(element("span",states[item.lifecycle],"tag"),element("small",item.id));
+    if (item.entrypoint) meta.append(element("span","外部入口","tag"));
+    detail.replaceChildren(heading,meta);
+    detail.append(element("p",item.summary));
+    const origin = item.source || (item.lifecycle === "removed" ? "历史条目" : "未登记");
+    detail.append(element("p","来源 · " + origin,"muted"));
+    if (item.decision) detail.append(element("p",item.decision,"note"));
+    const tags = element("div",undefined,"tags");
+    for (const code of item.findings) tags.append(element("span",issues[code],"tag warn"));
+    if (item.findings.length) detail.append(tags);
+    detail.append(element("h3","关联条目"));
+    const relations = element("div",undefined,"relations");
+    relations.append(related(item.refs,names[view][0]),related(item.used_by,names[view][1]));
+    detail.append(relations);
+    const evidence = item.evidence || [];
+    detail.append(element("h3","证据记录 · " + evidence.length));
+    if (!evidence.length) detail.append(element("p","清单未附证据。","muted"));
+    const list = element("ul",undefined,"evidence");
+    for (const record of evidence) {
+      const li = element("li");
+      const old = record.revision !== report.revision;
+      const status = (old ? "非本版 · " : "") + results[record.result];
+      li.append(element("span",levels[record.type]), element("span",status,old || record.result !== "pass" ? "tag warn" : "tag"),
+        element("small",record.revision),element("code",record.artifact));
+      list.append(li);
+    }
+    detail.append(list);
+  }
+  function select(id, focus) {
+    active = id;
+    for (const el of byId("items").querySelectorAll("button")) {
+      el.setAttribute("aria-current",String(el.dataset.key === id));
+    }
+    show(index.get(active));
+    if (focus && window.matchMedia("(max-width:700px)").matches) detail.querySelector("h2").focus();
+  }
+  function render() {
+    const key = query.value.trim().toLowerCase();
+    const matches = report.entries.filter(item => item.kind === view && (!flagged.checked || item.findings.length)
+      && [item.id,item.label,item.source || ""].some(text => text.toLowerCase().includes(key)));
+    const count = report.stats.by_kind[view];
+    byId("count").textContent = "显示 " + matches.length + " / " + count;
+    byId("empty").hidden = matches.length > 0;
+    byId("empty").textContent = count ? "没有匹配项。请调整筛选条件。" : "本清单未收录此类条目。";
+    byId("workspace").style.display = matches.length ? "" : "none";
+    byId("back").hidden = matches.length === 0;
+    for (const el of byId("views").children) el.setAttribute("aria-pressed",String(el.dataset.kind === view));
+    const list = byId("items");
+    list.replaceChildren();
+    detail.replaceChildren();
+    for (const item of matches) {
+      const row = element("li");
+      const link = button("",() => select(item.id,true));
+      link.dataset.key = item.id;
+      link.append(element("strong",item.label));
+      if (item.findings.length) link.append(" ",element("span","待核","tag warn"));
+      link.append(element("small",item.id + " · " + states[item.lifecycle]));
+      row.append(link);
+      list.append(row);
+    }
+    if (matches.length) {
+      select(matches.some(item => item.id === active) ? active : matches[0].id,false);
+      const chosen = list.querySelector('[aria-current="true"]');
+      list.scrollTop = chosen.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - 4;
+    }
+  }
+  for (const [kind, title] of Object.entries(views)) {
+    const tab = button(title,() => { view = kind; reset(); render(); });
+    tab.dataset.kind = kind;
+    tab.append(element("small",report.stats.by_kind[kind]));
+    byId("views").append(tab);
+  }
+  query.addEventListener("input",render);
+  flagged.addEventListener("change",render);
+  byId("clear").addEventListener("click",() => { reset(); render(); query.focus(); });
+  byId("back").addEventListener("click",() => byId("items").querySelector('[aria-current="true"]')?.focus());
+  byId("panel").hidden = false;
+  render();
+}
+</script>
+</body>
+</html>

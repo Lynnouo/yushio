@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana · 交付与交接"
+  short_description: "接手真实工作区，跟踪任务边界和版本，核对最终交付物再交接"
+  default_prompt: "使用 $hana-production，先确认当前真源、版本和交付范围，再验证实际使用结果。"
